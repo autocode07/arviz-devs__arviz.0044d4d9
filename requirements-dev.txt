@@ -1,0 +1,19 @@
+emcee
+git+https://github.com/pymc-devs/pymc3
+pystan
+ipython
+nbsphinx
+numpydoc
+pydocstyle
+pylint
+pyro-ppl
+tensorflow
+tensorflow-probability
+pytest
+pytest-cov
+Sphinx
+sphinx-bootstrap-theme
+sphinx-gallery
+travis-sphinx == 2.0.0
+black; python_version == '3.6'
+numba
