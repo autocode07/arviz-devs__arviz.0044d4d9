@@ -19,9 +19,12 @@ class requires:  # pylint: disable=invalid-name
 
         def wrapped(cls, *args, **kwargs):
             """Return None if not all props are available."""
+            # Check if all required properties exist on the cls object
             for prop in self.props:
-                if getattr(cls, prop) is None:
+                if not hasattr(cls, prop):
                     return None
+    
+            # If all properties exist, call the original function
             return func(cls, *args, **kwargs)
 
         return wrapped
