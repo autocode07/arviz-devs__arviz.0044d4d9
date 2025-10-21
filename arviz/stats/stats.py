@@ -208,17 +208,17 @@ def compare(dataset_dict, ic="waic", method="stacking", b_samples=1000, alpha=1,
 
 def _ic_matrix(ics, ic_i):
     """Store the previously computed pointwise predictive accuracy values (ics) in a 2D matrix."""
-    cols, _ = ics.shape
-    rows = len(ics[ic_i].iloc[0])
-    ic_i_val = np.zeros((rows, cols))
-
-    for idx, val in enumerate(ics.index):
-        ic = ics.loc[val][ic_i]
-        if len(ic) != rows:
-            raise ValueError("The number of observations should be the same across all models")
-        else:
-            ic_i_val[:, idx] = ic
-
+    # Get the pointwise predictive accuracy values for each model
+    ic_i_vals = []
+    for _, row in ics.iterrows():
+        ic_i_vals.append(row[ic_i])
+    
+    # Convert to numpy array - each row is a model, each column is a data point
+    ic_i_val = np.array(ic_i_vals)
+    
+    # Get dimensions
+    rows, cols = ic_i_val.shape
+    
     return rows, cols, ic_i_val
 
 
@@ -591,16 +591,8 @@ def r2_score(y_true, y_pred):
     r2: Bayesian R²
     r2_std: standard deviation of the Bayesian R².
     """
-    if y_pred.ndim == 1:
-        var_y_est = np.var(y_pred)
-        var_e = np.var(y_true - y_pred)
-    else:
-        var_y_est = np.var(y_pred.mean(0))
-        var_e = np.var(y_true - y_pred, 0)
-
-    r_squared = var_y_est / (var_y_est + var_e)
-
-    return pd.Series([np.mean(r_squared), np.std(r_squared)], index=["r2", "r2_std"])
+    """TODO: Implement this function"""
+    pass
 
 
 def summary(

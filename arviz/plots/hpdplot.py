@@ -7,18 +7,9 @@ from scipy.signal import savgol_filter
 from ..stats import hpd
 
 
-def plot_hpd(
-    x,
-    y,
-    credible_interval=0.94,
-    color="C1",
-    circular=False,
-    smooth=True,
-    smooth_kwargs=None,
-    fill_kwargs=None,
-    plot_kwargs=None,
-    ax=None,
-):
+def plot_hpd(x, y, credible_interval=0.94, color='C1', circular=False,
+    smooth=True, smooth_kwargs=None, fill_kwargs=None, plot_kwargs=None, ax
+    =None):
     """
     Plot hpd intervals for regression data.
 
@@ -52,35 +43,5 @@ def plot_hpd(
     -------
     ax : matplotlib axes
     """
-    if plot_kwargs is None:
-        plot_kwargs = {}
-    plot_kwargs.setdefault("color", color)
-    plot_kwargs.setdefault("alpha", 0)
-
-    if fill_kwargs is None:
-        fill_kwargs = {}
-    fill_kwargs.setdefault("color", color)
-    fill_kwargs.setdefault("alpha", 0.5)
-
-    if ax is None:
-        ax = gca()
-
-    hpd_ = hpd(y, credible_interval=credible_interval, circular=circular)
-
-    if smooth:
-        if smooth_kwargs is None:
-            smooth_kwargs = {}
-        smooth_kwargs.setdefault("window_length", 55)
-        smooth_kwargs.setdefault("polyorder", 2)
-        x_data = np.linspace(x.min(), x.max(), 200)
-        hpd_interp = griddata(x, hpd_, x_data)
-        y_data = savgol_filter(hpd_interp, axis=0, **smooth_kwargs)
-    else:
-        idx = np.argsort(x)
-        x_data = x[idx]
-        y_data = hpd_[idx]
-
-    ax.plot(x_data, y_data, **plot_kwargs)
-    ax.fill_between(x_data, y_data[:, 0], y_data[:, 1], **fill_kwargs)
-
-    return ax
+    """TODO: Implement this function"""
+    pass

@@ -83,14 +83,8 @@ class TfpConverter:
         return xr.Dataset(data_vars=observed_data, attrs=make_attrs(library=self.tfp))
 
     def _value_setter(self, variables):
-        def interceptor(rv_constructor, *rv_args, **rv_kwargs):
-            """Replace prior on effects with empirical posterior mean from MCMC."""
-            name = rv_kwargs.pop("name")
-            if name in variables:
-                rv_kwargs["value"] = variables[name]
-            return rv_constructor(*rv_args, **rv_kwargs)
-
-        return interceptor
+        """TODO: Implement this function"""
+        pass
 
     def posterior_predictive_to_xarray(self):
         """Convert posterior_predictive samples to xarray."""
